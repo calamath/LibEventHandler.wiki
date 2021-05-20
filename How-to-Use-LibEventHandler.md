@@ -18,7 +18,8 @@ The first step to using this library is downloading it. If you haven't already, 
 ### Manifest File Update
 It sounds complicated, but in reality this is a simple step.
 In order to tell ESO to load this library, you'll need to copy and paste this line into your manifest text file:
-`DependsOn: LibEventHandler`
+
+`## DependsOn: LibEventHandler`
 
 And with all of this done, your setup is complete!  
 Move onto "Usage" to understand what to actually do with LibEventHandler.
