@@ -12,37 +12,25 @@ Head onto the "Getting Started" section to learn about setup and use.
 # Getting Started
 
 ### Downloading LibEventHandler
-The first step to using this library is downloading it. If you haven't already, go ahead and [grab it from the ESOUI page that I host it on](http://www.esoui.com/downloads/info1452-LibEventHandler.html). After downloading it, make sure that you extract it from its zip format, such that one folder named "LibEventHandler" is present, containing a few files inside it. You'll want to make sure to drag this folder into the addon folder that you're developing. Commonly, people have a folder within their addon directory called "libs" where libraries like this one are to be gathered.
-
-
-### LibStub Integration
-LibStub is a fantastic library managing tool that's super easy to use, and is intertwined with LibEventHandler.  
-So with that said, you're going to [need to grab a copy of LibStub](http://www.esoui.com/downloads/info44-LibStub.html) if you haven't already. Go ahead and follow the directions on that page in order to use it (and make sure that you install it using the "Addon" directions versus the "Library" directions, assuming you're working on an addon which utilizes both LibEventHandler and LibStub).
+The first step to using this library is downloading it. If you haven't already, go ahead and [grab it from the ESOUI page that I host it on](http://www.esoui.com/downloads/info1452-LibEventHandler.html). After downloading it, make sure that you extract it from its zip format, such that one folder named "LibEventHandler" is present, containing a few files inside it. You'll want to make sure to drag this folder into the addon folder.
 
 
 ### Manifest File Update
-It sounds complicated, but in reality this is a simple step. Assuming you followed the previous step and threw LibEventHandler into a "libs" folder within your addon directory that contains your manifest file (file where you list priorities of loaded files), then it's a simple copy and paste.
-
+It sounds complicated, but in reality this is a simple step.
 In order to tell ESO to load this library, you'll need to copy and paste this line into your manifest text file:
-`libs\LibEventHandler\LibEventHandler.lua`
-
-If for some reason you haven't told the manifest file to load LibStub, then paste this line into your manifest file as well **BEFORE** LibEventHandler (the following assumes LibStub is also in the libs folder):  
-`libs\LibStub\LibStub.lua`
-
-You'll most likely want to ensure that lines are added before your addon's lua files and xml files etc. are added, so that there's no possible way your addon calls a function from these libraries before they're loaded up.
+`DependsOn: LibEventHandler`
 
 And with all of this done, your setup is complete!  
-Move onto "Usage" to understand what to actually do with LibStub and LibEventHandler.
+Move onto "Usage" to understand what to actually do with LibEventHandler.
 
 # Usage
-## Obtaining LibEventHandler With LibStub
-In order to use LibEventHandler, you'll have to first understand how LibStub works and what it's doing such that LibEventHandler will work.
+## Obtaining LibEventHandler
+In order to use LibEventHandler, you'll have to first understand what it's doing.
 
-LibEventHandler holds all the functions you want to register with any event somewhere inside of an object table. You'll need to use LibStub to retrieve and return that table that is instantiated by my work using its "NewLibrary" method. The shortest way to get started with this table is to use the following line within your code, before any attempts to register events with LibEventHandler:  
+LibEventHandler holds all the functions you want to register with any event somewhere inside of an object table. The shortest way to get started with this table is to use the following line within your code, before any attempts to register events with LibEventHandler:  
 ```lua
-preferredEventManagerName = LibStub:GetLibrary("LibEventHandler-1.1")
+local preferredEventManagerName = LibEventHandler
 ```  
-(**Note: You can and should replace "1.1" with the latest version number of LibEventHandler**)  
 
 Now with that code, your object reference preferredEventManagerName (which from now on I'll be referring to as **PEMN**) can be used similarly to EVENT_MANAGER!
 
@@ -53,7 +41,7 @@ The next section, "API Methods", will finally tell you all about how to use this
 The following methods are methods which can be used on an object reference acquired by LibStub, very similarly to how
 EVENT_MANAGER methods work. So without further ado, let's get started managing your events the way they should be managed:  
 
-(Note: **PEMN**, when seen below, should be replaced with **your LibStub acquired object reference.**)
+(Note: **PEMN**, when seen below, should be replaced with **your local variable reference.**)
 
 ### PEMN:RegisterForEvent(String namespace, int eventCode, func functionName)
 **Purpose:**  
