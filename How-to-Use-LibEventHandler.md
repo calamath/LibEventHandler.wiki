@@ -9,6 +9,12 @@ managing events, but also to be more clean, concise, and acyclical with code.
 
 Head onto the "Getting Started" section to learn about setup and use.
 
+**Calamath Note:**
+I still maintain this library addon today because it was used in the LorePlay addon I maintain.
+Experienced authors may notice we could substitute the library features with the ZOS class library.
+I have annotated the API section for your reference when you consider using the library in your new project.
+
+
 # Getting Started
 
 ### Downloading LibEventHandler
@@ -55,6 +61,10 @@ LibEventHandler's RegisterForEvent allows for **any number** of functions to be 
 * **eventCode**: Which event are you wanting to keep track of? Whatever it is, pass in that code here. It should be a code predefined by ZOS and [listed in the events page of ESOUI](http://wiki.esoui.com/Events), i.e. EVENT_ADD_ON_LOADED.  
 * **functionName**: Pass in the reference of a function, or an anonymous function created on the spot, here. This tells LibEventHandler what function you want to have called when the linked event passed before it, eventCode, is fired.  
 
+**Calamath Note:**
+Experienced authors may know we can register different handlers for the same event in one addon by giving different strings for namespace arguments.
+The original author intended to avoid unwanted conflicts and register multiple handlers more easily by this library without managing such namespace strings.
+
 
 ### PEMN:UnregisterForEvent(String namespace, int eventCode, func functionName)
 **Purpose:**
@@ -83,6 +93,10 @@ local EVENT_TEST_EVENT = "EVENT_TEST_EVENT"
 ```
 
 * **functionName**: Pass in the reference of a function, or an anonymous function created on the spot, here. This tells LibEventHandler what function you want to have called when eventCode is fired (discussed in the FireEvent method below).  
+
+**Calamath Note:**
+Experienced authors may know we can implement custom events by callback object.
+The original author intended to provide the same interface as RegisterForEvent so novice addon developers could easily use it.
 
 
 ### PEMN:UnregisterForLocalEvent(Object eventCode, func functionName)
